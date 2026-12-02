@@ -8,9 +8,9 @@ last = False
 firstcoord = []
 xmax = ymax = 0
 reds = []
+smallesty
 
 with open(sys.argv[1], "r") as f:
-    print("Reading in file...")
     for line in f:
         line = line.strip()
         x,y = [int(i) for i in line.split(",")]
@@ -66,31 +66,42 @@ if last:
 def printfloor():
     for y in range(0, ymax + 2):
         for x in range(0, xmax + 2):
-            print(grid[(x,y)], end="")
+            try:
+                print(grid[(x,y)], end="")
+            except:
+                print(" ", end="")
         print()
 
-print("setting blanks...")
+printfloor()
 
-for y in range(0, ymax + 2):
-    for x in range(0, xmax + 2):
-        if (x,y) not in grid:
-            grid[(x,y)] = "."
+# need to figure out how to outline the whole area with "."
 
-def clearout(coord=(0,0)):
-    if coord in grid:
-        if grid[coord] == ".":
-            grid[coord] = " "
-            clearout((coord[0] - 1, coord[1]))
-            clearout((coord[0] + 1, coord[1]))
-            clearout((coord[0], coord[1] - 1))
-            clearout((coord[0], coord[1] + 1))
-print("clearing out...")
-clearout()
 
-for y in range(0, ymax + 2):
-    for x in range(0, xmax + 2):
-        if grid[(x,y)] == ".":
-            grid[(x,y)] = "G"
+
+
+
+# print("setting blanks...")
+
+# for y in range(0, ymax + 2):
+#     for x in range(0, xmax + 2):
+#         if (x,y) not in grid:
+#             grid[(x,y)] = "."
+
+# def clearout(coord=(0,0)):
+#     if coord in grid:
+#         if grid[coord] == ".":
+#             grid[coord] = " "
+#             clearout((coord[0] - 1, coord[1]))
+#             clearout((coord[0] + 1, coord[1]))
+#             clearout((coord[0], coord[1] - 1))
+#             clearout((coord[0], coord[1] + 1))
+# print("clearing out...")
+# clearout()
+
+# for y in range(0, ymax + 2):
+#     for x in range(0, xmax + 2):
+#         if grid[(x,y)] == ".":
+#             grid[(x,y)] = "G"
 
 
 print("finding areas...")

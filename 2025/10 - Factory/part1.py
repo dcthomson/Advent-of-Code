@@ -33,10 +33,12 @@ with open(sys.argv[1], "r") as f:
         line = line.strip()
         machines.append(Machine(line))
 
-visited = []
 queue = []
 
-def bfs(visited, graph, node):
-    visited.append(node)
-    queue.append(node)
+def bfs(m, path=[], state):
+    for n, b in enumerate(m.buttons):
+        if path and path[-1] == n:
+            pass
+        else:
+            queue.append(button)
     
